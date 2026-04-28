@@ -1,0 +1,1187 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>KOLIXX // LEGEND PROFILE — APEX</title>
+<meta name="description" content="Perfil oficial del streamer KolixxTV. Apex Legends, Octane main. Clips, redes y todo el caos." />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Russo+One&family=Rajdhani:wght@400;500;600;700&family=Share+Tech+Mono&display=swap" rel="stylesheet">
+<style>
+:root{
+  --apex-red:#DA292A;
+  --apex-orange:#FF441A;
+  --octane:#74EE15;
+  --octane-dark:#2CF500;
+  --octane-glow:rgba(116,238,21,0.55);
+  --bg-0:#070907;
+  --bg-1:#0e1310;
+  --bg-2:#161b14;
+  --text:#e8efe2;
+  --muted:#8b9587;
+  --line:rgba(116,238,21,0.18);
+  --line-strong:rgba(116,238,21,0.5);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Rajdhani',system-ui,sans-serif;
+  background:var(--bg-0);
+  color:var(--text);
+  overflow-x:hidden;
+  cursor:none;
+  font-weight:500;
+  line-height:1.5;
+}
+
+/* ---------- BACKGROUND LAYERS ---------- */
+.bg-grid{
+  position:fixed;inset:0;z-index:-3;pointer-events:none;
+  background:
+    radial-gradient(ellipse at 50% 20%, rgba(116,238,21,0.08), transparent 60%),
+    radial-gradient(ellipse at 80% 80%, rgba(255,68,26,0.06), transparent 50%),
+    var(--bg-0);
+}
+.bg-hex{
+  position:fixed;inset:0;z-index:-2;pointer-events:none;
+  opacity:0.35;
+  background-image:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='60' height='52' viewBox='0 0 60 52'><polygon points='30,2 56,15 56,38 30,51 4,38 4,15' fill='none' stroke='%2374EE15' stroke-width='0.6' stroke-opacity='0.45'/></svg>");
+  background-size:60px 52px;
+  mask-image:radial-gradient(ellipse at center, black 20%, transparent 80%);
+  -webkit-mask-image:radial-gradient(ellipse at center, black 20%, transparent 80%);
+}
+.bg-scan{
+  position:fixed;inset:0;z-index:-1;pointer-events:none;
+  background:repeating-linear-gradient(0deg, rgba(255,255,255,0.025) 0 1px, transparent 1px 3px);
+  mix-blend-mode:overlay;
+  opacity:0.6;
+}
+.bg-spotlight{
+  position:fixed;inset:0;z-index:0;pointer-events:none;
+  background:radial-gradient(circle 380px at var(--mx,50%) var(--my,50%), rgba(116,238,21,0.10), transparent 70%);
+  transition:background 0.05s linear;
+}
+
+/* ---------- CUSTOM CURSOR (APEX CROSSHAIR) ---------- */
+.cursor{
+  position:fixed;
+  top:0;left:0;
+  width:48px;height:48px;
+  margin-left:-24px;margin-top:-24px;
+  pointer-events:none;
+  z-index:9999;
+  transform:translate3d(var(--cx,0),var(--cy,0),0);
+  transition:transform 0.04s linear, width 0.18s, height 0.18s, margin 0.18s;
+  mix-blend-mode:difference;
+}
+.cursor svg{width:100%;height:100%;display:block}
+.cursor.hot{
+  width:64px;height:64px;
+  margin-left:-32px;margin-top:-32px;
+}
+.cursor.click .ring{transform-origin:center;animation:ringPunch 0.25s ease-out}
+@keyframes ringPunch{
+  0%{transform:scale(1)}
+  50%{transform:scale(0.7)}
+  100%{transform:scale(1)}
+}
+@media (max-width:760px) {
+  body{cursor:auto}
+  .cursor{display:none}
+}
+
+/* ---------- TYPE ---------- */
+h1,h2,h3,h4{font-family:'Russo One',sans-serif;letter-spacing:1px;text-transform:uppercase}
+.mono{font-family:'Share Tech Mono',monospace}
+
+.glitch{
+  position:relative;
+  color:var(--text);
+  display:inline-block;
+}
+.glitch::before, .glitch::after{
+  content:attr(data-text);
+  position:absolute;
+  top:0;left:0;
+  width:100%;
+  overflow:hidden;
+  pointer-events:none;
+}
+.glitch::before{color:var(--octane);transform:translate(-2px,0);clip-path:polygon(0 0,100% 0,100% 33%,0 33%);mix-blend-mode:screen;opacity:0.85}
+.glitch::after{color:var(--apex-orange);transform:translate(2px,0);clip-path:polygon(0 60%,100% 60%,100% 100%,0 100%);mix-blend-mode:screen;opacity:0.85}
+.glitch.run::before{animation:gl1 1.2s steps(2) infinite}
+.glitch.run::after{animation:gl2 1.4s steps(2) infinite}
+@keyframes gl1{
+  0%,100%{transform:translate(-2px,0)}
+  20%{transform:translate(-3px,1px)}
+  40%{transform:translate(2px,-1px)}
+  60%{transform:translate(-4px,0)}
+  80%{transform:translate(1px,1px)}
+}
+@keyframes gl2{
+  0%,100%{transform:translate(2px,0)}
+  25%{transform:translate(3px,-1px)}
+  50%{transform:translate(-2px,1px)}
+  75%{transform:translate(4px,0)}
+}
+
+/* ---------- NAV ---------- */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:50;
+  backdrop-filter:blur(12px);
+  -webkit-backdrop-filter:blur(12px);
+  background:linear-gradient(180deg, rgba(7,9,7,0.9), rgba(7,9,7,0.4));
+  border-bottom:1px solid var(--line);
+}
+.nav-inner{
+  max-width:1280px;margin:0 auto;
+  padding:14px 28px;
+  display:flex;align-items:center;justify-content:space-between;
+}
+.brand{
+  display:flex;align-items:center;gap:12px;
+  text-decoration:none;color:var(--text);
+  font-family:'Russo One',sans-serif;
+  font-size:18px;letter-spacing:3px;
+}
+.brand .badge-id{
+  background:var(--octane);
+  color:#000;
+  padding:3px 8px;
+  font-size:11px;
+  letter-spacing:2px;
+  clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);
+}
+.nav-links{display:flex;gap:6px;list-style:none}
+.nav-links a{
+  color:var(--muted);text-decoration:none;
+  font-family:'Rajdhani',sans-serif;
+  font-weight:600;font-size:13px;
+  letter-spacing:2px;text-transform:uppercase;
+  padding:8px 14px;
+  position:relative;
+  transition:color .2s;
+}
+.nav-links a::before{
+  content:attr(data-num);
+  color:var(--octane);
+  margin-right:6px;
+  font-size:10px;
+  opacity:0.6;
+}
+.nav-links a:hover{color:var(--text)}
+.nav-links a:hover::after{
+  content:"";position:absolute;
+  bottom:0;left:14px;right:14px;
+  height:2px;background:var(--octane);
+  box-shadow:0 0 8px var(--octane);
+}
+.live-link{
+  color:#fff !important;
+  background:linear-gradient(90deg, var(--apex-red), var(--apex-orange));
+  clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);
+  padding-left:18px !important;padding-right:18px !important;
+}
+.menu-btn{
+  display:none;background:transparent;color:var(--text);
+  border:1px solid var(--line-strong);padding:8px 12px;
+  font-family:'Rajdhani',sans-serif;font-weight:700;letter-spacing:2px;
+}
+
+/* ---------- HUD CORNERS / PANELS ---------- */
+.panel{
+  position:relative;
+  background:linear-gradient(160deg, rgba(20,30,18,0.65), rgba(7,9,7,0.4));
+  border:1px solid var(--line);
+  clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+  padding:24px;
+}
+.panel.octane-glow::before{
+  content:"";
+  position:absolute;
+  left:-1px;top:-1px;bottom:-1px;width:3px;
+  background:var(--octane);
+  box-shadow:0 0 18px var(--octane-glow);
+}
+.corner-marks::before, .corner-marks::after{
+  content:"";position:absolute;
+  width:18px;height:18px;
+  border:2px solid var(--octane);
+  pointer-events:none;
+}
+.corner-marks::before{top:-2px;left:-2px;border-right:0;border-bottom:0}
+.corner-marks::after{bottom:-2px;right:-2px;border-left:0;border-top:0}
+
+/* ---------- SECTION HEADERS ---------- */
+section{
+  position:relative;
+  max-width:1280px;
+  margin:0 auto;
+  padding:120px 28px 60px;
+}
+.section-head{
+  display:flex;align-items:center;gap:16px;
+  margin-bottom:14px;
+}
+.section-num{
+  font-family:'Share Tech Mono',monospace;
+  color:var(--octane);
+  font-size:14px;letter-spacing:3px;
+  border:1px solid var(--octane);
+  padding:4px 10px;
+  background:rgba(116,238,21,0.05);
+}
+.section-tag{
+  font-family:'Share Tech Mono',monospace;
+  color:var(--muted);
+  font-size:13px;letter-spacing:3px;
+  text-transform:uppercase;
+}
+.section-tag::before{content:"// "}
+.section-title{
+  font-size:clamp(40px,6vw,84px);
+  line-height:1;
+  margin-bottom:30px;
+}
+.section-title em{
+  font-style:normal;
+  background:linear-gradient(120deg, var(--octane), var(--apex-orange));
+  -webkit-background-clip:text;
+  background-clip:text;
+  color:transparent;
+}
+
+/* ---------- HERO ---------- */
+header{
+  min-height:100vh;
+  display:flex;align-items:center;
+  padding:120px 28px 80px;
+  position:relative;
+  max-width:1280px;
+  margin:0 auto;
+}
+.hero{
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:50px;
+  width:100%;
+  align-items:center;
+}
+.hero-meta{
+  display:flex;gap:10px;align-items:center;
+  font-family:'Share Tech Mono',monospace;
+  color:var(--muted);
+  font-size:12px;letter-spacing:3px;
+  margin-bottom:18px;
+  text-transform:uppercase;
+}
+.hero-meta .dot{
+  width:8px;height:8px;
+  background:var(--octane);
+  box-shadow:0 0 12px var(--octane);
+  animation:blink 1.4s ease-in-out infinite;
+}
+@keyframes blink{50%{opacity:0.3}}
+.hero-meta .pipe{color:var(--line-strong)}
+.hero h1{
+  font-size:clamp(60px,11vw,160px);
+  line-height:0.85;
+  margin-bottom:6px;
+  letter-spacing:0;
+  font-family:'Russo One',sans-serif;
+  text-transform:uppercase;
+}
+.hero h1 span.accent{
+  display:block;
+  color:var(--octane);
+  text-shadow:0 0 32px var(--octane-glow);
+}
+.hero h1 span.accent::before{
+  content:"// ";
+  color:var(--apex-orange);
+}
+.hero-tagline{
+  font-family:'Share Tech Mono',monospace;
+  font-size:13px;letter-spacing:3px;
+  color:var(--apex-orange);
+  margin:14px 0 24px;
+  text-transform:uppercase;
+}
+.hero-bio{
+  font-size:18px;
+  color:#c4cdba;
+  max-width:560px;
+  margin-bottom:34px;
+}
+.hero-bio strong{color:var(--octane)}
+.cta-row{display:flex;gap:14px;flex-wrap:wrap}
+.btn{
+  position:relative;
+  font-family:'Russo One',sans-serif;
+  text-transform:uppercase;
+  letter-spacing:3px;
+  font-size:14px;
+  padding:16px 28px;
+  text-decoration:none;
+  color:#fff;
+  display:inline-flex;align-items:center;gap:10px;
+  border:0;
+  cursor:none;
+  transition:transform .15s ease, filter .2s ease;
+}
+.btn::before{
+  content:"";
+  position:absolute;inset:0;
+  z-index:-1;
+  clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);
+  transition:filter .2s;
+}
+.btn-primary::before{background:linear-gradient(90deg, var(--octane-dark), var(--octane));box-shadow:0 0 30px var(--octane-glow)}
+.btn-primary{color:#000}
+.btn-ghost::before{background:transparent;border:1px solid var(--octane);box-shadow:inset 0 0 0 1px var(--octane)}
+.btn:hover{transform:translateY(-2px);filter:brightness(1.15)}
+
+/* HERO PORTRAIT */
+.portrait-wrap{
+  position:relative;
+  display:flex;
+  justify-content:center;align-items:center;
+  min-height:480px;
+}
+.portrait{
+  position:relative;
+  width:min(440px,90%);
+  aspect-ratio:1/1.05;
+  clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background:linear-gradient(135deg, rgba(116,238,21,0.18), rgba(255,68,26,0.18));
+  display:flex;align-items:center;justify-content:center;
+  overflow:hidden;
+  transform-style:preserve-3d;
+  transition:transform 0.18s ease-out;
+}
+.portrait img{
+  width:100%;height:100%;object-fit:cover;
+  filter:contrast(1.05) saturate(1.05);
+}
+.portrait::after{
+  content:"";
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse at 30% 20%, transparent 50%, rgba(7,9,7,0.55) 100%),
+    repeating-linear-gradient(0deg, rgba(0,0,0,0.06) 0 2px, transparent 2px 4px);
+  pointer-events:none;
+}
+.portrait-frame{
+  position:absolute;
+  width:min(460px,93%);
+  aspect-ratio:1/1.05;
+  pointer-events:none;
+  filter:drop-shadow(0 0 18px var(--octane-glow));
+}
+.portrait-frame svg{width:100%;height:100%;display:block}
+.portrait-tag{
+  position:absolute;
+  background:rgba(7,9,7,0.92);
+  border:1px solid var(--line-strong);
+  padding:8px 14px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:12px;letter-spacing:2px;
+  color:var(--text);
+  text-transform:uppercase;
+  display:flex;align-items:center;gap:8px;
+  clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);
+}
+.portrait-tag .pt-dot{width:8px;height:8px;background:var(--octane)}
+.tag-class{top:6%;right:-8px;animation:floatY 4s ease-in-out infinite}
+.tag-stim{bottom:18%;left:-12px;animation:floatY 5s ease-in-out infinite reverse}
+.tag-region{top:50%;right:-30px;animation:floatY 6s ease-in-out infinite}
+@keyframes floatY{50%{transform:translateY(-12px)}}
+
+/* HERO SCAN OVERLAY */
+.hero-scan{
+  position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(180deg, transparent 0%, transparent 49%, rgba(116,238,21,0.06) 50%, transparent 51%);
+  background-size:100% 200%;
+  animation:scan 6s linear infinite;
+  opacity:0.6;
+}
+@keyframes scan{from{background-position:0 0}to{background-position:0 200%}}
+
+/* ---------- ABOUT ---------- */
+.intel-grid{
+  display:grid;
+  grid-template-columns:1.3fr 1fr;
+  gap:30px;
+}
+.intel-text p{
+  color:#c4cdba;
+  margin-bottom:14px;
+  font-size:17px;
+}
+.intel-text strong{color:var(--octane)}
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:14px;
+  margin-top:24px;
+}
+.stat{
+  position:relative;
+  padding:18px 20px;
+}
+.stat-key{
+  font-family:'Share Tech Mono',monospace;
+  color:var(--muted);
+  font-size:11px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  margin-bottom:6px;
+}
+.stat-val{
+  font-family:'Russo One',sans-serif;
+  font-size:32px;
+  color:var(--octane);
+  line-height:1;
+  text-shadow:0 0 16px var(--octane-glow);
+}
+.stat-val.alt{color:var(--apex-orange);text-shadow:0 0 16px rgba(255,68,26,0.4)}
+.intel-side h3{
+  color:var(--octane);
+  font-size:22px;
+  margin-bottom:14px;
+}
+.intel-side ul{list-style:none;color:#c4cdba}
+.intel-side li{
+  padding:8px 0;
+  display:flex;gap:10px;
+  border-bottom:1px dashed var(--line);
+  font-size:15px;
+}
+.intel-side li::before{content:"▶";color:var(--octane);font-size:11px;margin-top:5px}
+
+/* ---------- ARSENAL (GAMES) ---------- */
+.games-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.game-card{
+  position:relative;
+  aspect-ratio:3/4;
+  background:var(--bg-1);
+  border:1px solid var(--line);
+  overflow:hidden;
+  cursor:none;
+  transform-style:preserve-3d;
+  transition:transform 0.18s ease-out;
+  clip-path:polygon(0 0, calc(100% - 24px) 0, 100% 24px, 100% 100%, 24px 100%, 0 calc(100% - 24px));
+}
+.game-card .gc-bg{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-size:160px;
+  opacity:0.85;
+  transition:transform 0.5s ease;
+}
+.game-card:hover .gc-bg{transform:scale(1.12) rotate(-4deg)}
+.game-card .gc-overlay{
+  position:absolute;inset:0;
+  display:flex;flex-direction:column;justify-content:flex-end;
+  padding:22px;
+  background:linear-gradient(180deg, transparent 35%, rgba(7,9,7,0.92) 100%);
+}
+.game-card .gc-overlay h3{
+  font-size:30px;
+  line-height:1;
+  margin-bottom:6px;
+}
+.game-card .gc-overlay p{
+  color:var(--muted);
+  font-size:14px;
+}
+.game-apex .gc-bg{background:radial-gradient(circle at center, #FF441A, #4a1304)}
+.game-ow .gc-bg{background:radial-gradient(circle at center, #f99e1a, #2e1a00)}
+.game-mc .gc-bg{background:radial-gradient(circle at center, #5db447, #14250f)}
+.game-card .gc-num{
+  position:absolute;
+  top:14px;left:18px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;
+  color:var(--octane);
+  letter-spacing:3px;
+}
+.game-card .gc-tag{
+  position:absolute;
+  top:14px;right:14px;
+  background:var(--octane);
+  color:#000;
+  font-family:'Russo One',sans-serif;
+  font-size:11px;letter-spacing:2px;
+  padding:4px 10px;
+  clip-path:polygon(8% 0,100% 0,92% 100%,0 100%);
+}
+
+/* ---------- HIGHLIGHTS (CLIPS) ---------- */
+.clips-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:22px;
+}
+.clip-card{
+  position:relative;
+  background:var(--bg-1);
+  border:1px solid var(--line);
+  text-decoration:none;
+  color:inherit;
+  cursor:none;
+  overflow:hidden;
+  transform-style:preserve-3d;
+  transition:transform 0.18s ease-out, border-color 0.2s;
+  clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+.clip-card:hover{border-color:var(--octane)}
+.clip-thumb{
+  position:relative;
+  aspect-ratio:16/9;
+  overflow:hidden;
+  background:#0a0c0a;
+}
+.clip-thumb img{
+  position:absolute;inset:0;
+  width:100%;height:100%;
+  object-fit:cover;
+  transition:transform 0.45s ease, filter 0.3s;
+  filter:saturate(1.1) contrast(1.05);
+}
+.clip-card:hover .clip-thumb img{transform:scale(1.08)}
+.clip-thumb::before{
+  content:"";position:absolute;inset:0;z-index:2;
+  background:
+    linear-gradient(180deg, rgba(7,9,7,0.0) 50%, rgba(7,9,7,0.85) 100%),
+    linear-gradient(0deg, transparent 0 1px, rgba(0,0,0,0.04) 1px 2px);
+  pointer-events:none;
+}
+.clip-thumb .play{
+  position:absolute;
+  left:50%;top:50%;transform:translate(-50%,-50%);
+  width:64px;height:64px;
+  background:rgba(7,9,7,0.7);
+  border:2px solid var(--octane);
+  display:flex;align-items:center;justify-content:center;
+  font-size:22px;color:var(--octane);
+  z-index:3;
+  box-shadow:0 0 22px var(--octane-glow), inset 0 0 14px rgba(116,238,21,0.25);
+  transition:transform 0.2s, background 0.2s;
+  clip-path:polygon(50% 0,100% 25%,100% 75%,50% 100%,0 75%,0 25%);
+}
+.clip-card:hover .clip-thumb .play{
+  transform:translate(-50%,-50%) scale(1.1);
+  background:var(--octane);color:#000;
+}
+.clip-thumb .duration{
+  position:absolute;
+  bottom:10px;right:10px;z-index:3;
+  background:rgba(7,9,7,0.9);
+  border:1px solid var(--line-strong);
+  padding:3px 8px;
+  font-family:'Share Tech Mono',monospace;
+  font-size:11px;
+  color:var(--octane);
+  letter-spacing:1px;
+}
+.clip-thumb .live-tag{
+  position:absolute;
+  top:10px;left:10px;z-index:3;
+  background:var(--octane);
+  color:#000;
+  padding:3px 9px;
+  font-family:'Russo One',sans-serif;
+  font-size:10px;letter-spacing:2px;
+  clip-path:polygon(0 0, 100% 0, 92% 100%, 0% 100%);
+}
+.clip-info{padding:18px}
+.clip-info h4{
+  font-size:18px;
+  margin-bottom:10px;
+  line-height:1.15;
+  letter-spacing:1px;
+}
+.clip-meta{
+  display:flex;justify-content:space-between;
+  font-family:'Share Tech Mono',monospace;
+  color:var(--muted);
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+}
+.clip-meta .views{color:var(--octane)}
+.clips-cta{text-align:center;margin-top:36px}
+
+/* ---------- SOCIALS ---------- */
+.socials-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+  gap:18px;
+}
+.social-card{
+  position:relative;
+  background:var(--bg-1);
+  border:1px solid var(--line);
+  padding:22px;
+  text-decoration:none;
+  color:inherit;
+  display:flex;align-items:center;gap:16px;
+  cursor:none;
+  overflow:hidden;
+  transition:border-color 0.2s, transform 0.2s;
+  clip-path:polygon(0 0, calc(100% - 18px) 0, 100% 18px, 100% 100%, 18px 100%, 0 calc(100% - 18px));
+}
+.social-card:hover{border-color:var(--octane);transform:translateY(-3px)}
+.social-card::before{
+  content:"";
+  position:absolute;
+  left:-1px;top:-1px;bottom:-1px;width:3px;
+  background:var(--octane);
+  opacity:0.6;
+}
+.social-pic{
+  width:64px;height:64px;
+  flex-shrink:0;
+  position:relative;
+  overflow:hidden;
+  clip-path:polygon(50% 0, 100% 25%, 100% 75%, 50% 100%, 0 75%, 0 25%);
+  background:linear-gradient(135deg, var(--octane), var(--apex-orange));
+}
+.social-pic img{width:100%;height:100%;object-fit:cover}
+.social-pic .fb{
+  position:absolute;inset:0;
+  display:flex;align-items:center;justify-content:center;
+  font-family:'Russo One',sans-serif;
+  font-size:22px;
+  color:#000;
+  letter-spacing:1px;
+}
+.social-info{flex:1;min-width:0}
+.social-net{
+  font-family:'Share Tech Mono',monospace;
+  color:var(--muted);
+  font-size:11px;letter-spacing:3px;
+  text-transform:uppercase;
+  margin-bottom:4px;
+}
+.social-handle{
+  font-family:'Russo One',sans-serif;
+  font-size:18px;
+  letter-spacing:1px;
+  white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis;
+}
+.social-arrow{
+  font-family:'Russo One',sans-serif;
+  font-size:22px;
+  color:var(--octane);
+  transition:transform 0.2s;
+}
+.social-card:hover .social-arrow{transform:translateX(4px)}
+
+/* ---------- FOOTER ---------- */
+footer{
+  border-top:1px solid var(--line);
+  margin-top:80px;
+  padding:32px 28px;
+  text-align:center;
+  font-family:'Share Tech Mono',monospace;
+  color:var(--muted);
+  font-size:13px;letter-spacing:2px;
+  text-transform:uppercase;
+}
+footer .ok{color:var(--octane)}
+
+/* ---------- REVEAL ANIMATIONS ---------- */
+.reveal{
+  opacity:0;
+  transform:translateY(40px);
+  transition:opacity 0.8s cubic-bezier(.2,.7,.3,1), transform 0.8s cubic-bezier(.2,.7,.3,1);
+}
+.reveal.is-on{opacity:1;transform:translateY(0)}
+.reveal-l{transform:translateX(-60px)}
+.reveal-l.is-on{transform:translateX(0)}
+.reveal-r{transform:translateX(60px)}
+.reveal-r.is-on{transform:translateX(0)}
+.reveal-stagger > *{opacity:0;transform:translateY(30px);transition:opacity 0.6s ease, transform 0.6s ease}
+.reveal-stagger.is-on > *{opacity:1;transform:translateY(0)}
+.reveal-stagger.is-on > *:nth-child(1){transition-delay:0s}
+.reveal-stagger.is-on > *:nth-child(2){transition-delay:.08s}
+.reveal-stagger.is-on > *:nth-child(3){transition-delay:.16s}
+.reveal-stagger.is-on > *:nth-child(4){transition-delay:.24s}
+.reveal-stagger.is-on > *:nth-child(5){transition-delay:.32s}
+.reveal-stagger.is-on > *:nth-child(6){transition-delay:.4s}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width: 960px){
+  .hero{grid-template-columns:1fr;gap:40px;text-align:left}
+  .portrait-wrap{min-height:380px}
+  .intel-grid{grid-template-columns:1fr}
+  .games-grid{grid-template-columns:1fr 1fr}
+  .clips-grid{grid-template-columns:1fr 1fr}
+}
+@media (max-width: 640px){
+  .nav-links{display:none}
+  .menu-btn{display:block}
+  .nav-links.open{
+    display:flex;flex-direction:column;
+    position:absolute;top:100%;left:0;right:0;
+    background:rgba(7,9,7,0.96);
+    padding:14px;border-bottom:1px solid var(--line);
+  }
+  section{padding:90px 18px 30px}
+  header{padding:120px 18px 50px}
+  .games-grid,.clips-grid{grid-template-columns:1fr}
+  .stats-grid{grid-template-columns:1fr 1fr}
+  .portrait-tag{font-size:11px;padding:6px 10px}
+}
+</style>
+</head>
+<body>
+
+<!-- BG layers -->
+<div class="bg-grid"></div>
+<div class="bg-hex"></div>
+<div class="bg-scan"></div>
+<div class="bg-spotlight" id="spotlight"></div>
+
+<!-- Custom Apex crosshair cursor -->
+<div class="cursor" id="cursor" aria-hidden="true">
+  <svg viewBox="0 0 48 48">
+    <g class="ring">
+      <circle cx="24" cy="24" r="16" fill="none" stroke="#74EE15" stroke-width="1.2" opacity="0.55"/>
+      <circle cx="24" cy="24" r="20" fill="none" stroke="#74EE15" stroke-width="0.8" opacity="0.25"/>
+      <line x1="24" y1="2" x2="24" y2="14" stroke="#74EE15" stroke-width="2"/>
+      <line x1="24" y1="34" x2="24" y2="46" stroke="#74EE15" stroke-width="2"/>
+      <line x1="2" y1="24" x2="14" y2="24" stroke="#74EE15" stroke-width="2"/>
+      <line x1="34" y1="24" x2="46" y2="24" stroke="#74EE15" stroke-width="2"/>
+      <circle cx="24" cy="24" r="1.6" fill="#74EE15"/>
+    </g>
+  </svg>
+</div>
+
+<!-- NAV -->
+<nav>
+  <div class="nav-inner">
+    <a href="#" class="brand">
+      <span class="badge-id">ID//169082386</span>
+      <span>KOLIXX</span>
+    </a>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#intel" data-num="01">Intel</a></li>
+      <li><a href="#arsenal" data-num="02">Arsenal</a></li>
+      <li><a href="#highlights" data-num="03">Highlights</a></li>
+      <li><a href="#comms" data-num="04">Comms</a></li>
+      <li><a class="live-link" href="https://www.twitch.tv/kolixxtv" target="_blank" rel="noopener">● Live</a></li>
+    </ul>
+    <button class="menu-btn" id="menuBtn" aria-label="Menú">≡</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<header>
+  <div class="hero-scan"></div>
+  <div class="hero">
+    <div class="hero-text">
+      <div class="hero-meta reveal">
+        <span class="dot"></span>
+        <span>LEGEND PROFILE</span>
+        <span class="pipe">|</span>
+        <span>OCTANE MAIN</span>
+        <span class="pipe">|</span>
+        <span>OLYMPUS · ESP</span>
+      </div>
+      <h1 class="reveal-l">
+        <span class="glitch run" data-text="HOLA, SOY">HOLA, SOY</span>
+        <span class="accent glitch run" data-text="KOLIXX">KOLIXX</span>
+      </h1>
+      <p class="hero-tagline reveal">[ STIM ENGAGED // SHOOTER PLAYER · ESP ]</p>
+      <p class="hero-bio reveal">
+        Streamer español de <strong>Apex Legends</strong> con bigotes legendarios.
+        <strong>Octane main</strong> — porque la vida es muy corta para no correr.
+        También me lanzo a <strong>Overwatch</strong> y a hacer locuras en <strong>Minecraft</strong>.
+        Si quieres risas, jugadas absurdas y mostacho: aquí es.
+      </p>
+      <div class="cta-row reveal">
+        <a href="https://www.twitch.tv/kolixxtv" target="_blank" rel="noopener" class="btn btn-primary">▶ Entrar al Squad</a>
+        <a href="#comms" class="btn btn-ghost">Ver Comms</a>
+      </div>
+    </div>
+
+    <div class="portrait-wrap">
+      <div class="portrait-frame" aria-hidden="true">
+        <svg viewBox="0 0 460 482" preserveAspectRatio="none">
+          <polygon points="230,4 456,124 456,358 230,478 4,358 4,124"
+                   fill="none" stroke="#74EE15" stroke-width="2" opacity="0.85"/>
+          <polygon points="230,16 444,131 444,351 230,466 16,351 16,131"
+                   fill="none" stroke="#74EE15" stroke-width="1" opacity="0.35"/>
+          <line x1="230" y1="-4" x2="230" y2="22" stroke="#74EE15" stroke-width="2"/>
+          <line x1="230" y1="460" x2="230" y2="486" stroke="#74EE15" stroke-width="2"/>
+          <line x1="-4" y1="241" x2="22" y2="241" stroke="#74EE15" stroke-width="2"/>
+          <line x1="438" y1="241" x2="464" y2="241" stroke="#74EE15" stroke-width="2"/>
+        </svg>
+      </div>
+      <div class="portrait" id="portrait">
+        <img src="https://static-cdn.jtvnw.net/jtv_user_pictures/d1534da5-d16b-493b-b1db-494c7901916c-profile_image-600x600.png" alt="KolixxTV" />
+      </div>
+      <div class="portrait-tag tag-class"><span class="pt-dot"></span>CLASS / OFFENSIVE</div>
+      <div class="portrait-tag tag-stim"><span class="pt-dot"></span>STIM // 🥸 MOSTACHO</div>
+      <div class="portrait-tag tag-region"><span class="pt-dot"></span>REGION / ES</div>
+    </div>
+  </div>
+</header>
+
+<!-- INTEL (ABOUT) -->
+<section id="intel">
+  <div class="section-head reveal">
+    <span class="section-num">01</span>
+    <span class="section-tag">Legend Intel</span>
+  </div>
+  <h2 class="section-title reveal">SOBRE EL <em>LEGEND</em></h2>
+
+  <div class="intel-grid">
+    <div class="intel-text panel corner-marks octane-glow reveal-l">
+      <p>
+        ¡Qué pasa, gente! Soy <strong>Kolixx</strong>, streamer español al que se reconoce
+        a kilómetros por su <strong>mostacho</strong>. Llevo años en directo cuando
+        encuentro un hueco entre clase, café y teamfight.
+      </p>
+      <p>
+        Mi pasión principal es <strong>Apex Legends</strong>, y dentro del juego mi main
+        es <strong>Octane</strong> — porque correr más rápido que las balas siempre es plan.
+        Cuando me apetece variar me lanzo a <strong>Overwatch</strong> o monto el caos
+        en <strong>Minecraft</strong>.
+      </p>
+      <p>
+        Lo más importante: aquí venimos a pasarlo bien. Partidas con risas,
+        jugadas absurdas y una comunidad sana. <strong>Stim engaged</strong>.
+      </p>
+
+      <div class="stats-grid">
+        <div class="stat panel">
+          <div class="stat-key">Main Legend</div>
+          <div class="stat-val">OCTANE</div>
+        </div>
+        <div class="stat panel">
+          <div class="stat-key">Game</div>
+          <div class="stat-val alt">APEX</div>
+        </div>
+        <div class="stat panel">
+          <div class="stat-key">Region</div>
+          <div class="stat-val">ESP</div>
+        </div>
+        <div class="stat panel">
+          <div class="stat-key">Mustache LVL</div>
+          <div class="stat-val alt">MAX</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="intel-side panel corner-marks reveal-r">
+      <h3>// Match Intel</h3>
+      <ul>
+        <li>Rankeds de Apex sin filtro</li>
+        <li>Octane stims + plays imposibles</li>
+        <li>Risas y memes garantizados</li>
+        <li>Comunidad activa en chat</li>
+        <li>Variety: Overwatch, Minecraft y más</li>
+      </ul>
+      <a href="https://www.twitch.tv/kolixxtv" target="_blank" rel="noopener" class="btn btn-primary" style="margin-top:18px;width:100%;justify-content:center">Seguir en Twitch</a>
+    </div>
+  </div>
+</section>
+
+<!-- ARSENAL (GAMES) -->
+<section id="arsenal">
+  <div class="section-head reveal">
+    <span class="section-num">02</span>
+    <span class="section-tag">Loadout</span>
+  </div>
+  <h2 class="section-title reveal">EL <em>ARSENAL</em></h2>
+
+  <div class="games-grid reveal-stagger">
+    <div class="game-card game-apex tilt">
+      <div class="gc-bg">🎯</div>
+      <div class="gc-num">// 01</div>
+      <span class="gc-tag">MAIN</span>
+      <div class="gc-overlay">
+        <h3>APEX LEGENDS</h3>
+        <p>El pan de cada día. Octane stims, rankeds y momentos épicos.</p>
+      </div>
+    </div>
+    <div class="game-card game-ow tilt">
+      <div class="gc-bg">⚡</div>
+      <div class="gc-num">// 02</div>
+      <div class="gc-overlay">
+        <h3>OVERWATCH</h3>
+        <p>Para variar y tirar disparos con personajes ridículos.</p>
+      </div>
+    </div>
+    <div class="game-card game-mc tilt">
+      <div class="gc-bg">⛏</div>
+      <div class="gc-num">// 03</div>
+      <div class="gc-overlay">
+        <h3>MINECRAFT</h3>
+        <p>Construcciones, supervivencia y caos con la comunidad.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HIGHLIGHTS (CLIPS) -->
+<section id="highlights">
+  <div class="section-head reveal">
+    <span class="section-num">03</span>
+    <span class="section-tag">Combat Highlights</span>
+  </div>
+  <h2 class="section-title reveal">CLIPS <em>VIRALES</em></h2>
+
+  <div class="clips-grid reveal-stagger">
+    <a href="https://www.twitch.tv/kolixxtv/clip/GlamorousFancyGrouseUncleNox-QRK-EXB_YZhwPjU7" target="_blank" rel="noopener" class="clip-card tilt">
+      <div class="clip-thumb">
+        <img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/b4b5f872-be9e-4d58-b290-5a75f45df21f/landscape/thumb/thumb-0000000000-1280x720.jpg" alt="" loading="lazy" />
+        <span class="live-tag">APEX</span>
+        <div class="play">▶</div>
+        <div class="duration">0:06</div>
+      </div>
+      <div class="clip-info">
+        <h4>KOLIXX DISFRUTANDO POR DOS</h4>
+        <div class="clip-meta"><span class="views">▷ 224</span><span>// TOP 1</span></div>
+      </div>
+    </a>
+
+    <a href="https://www.twitch.tv/kolixxtv/clip/CourteousDeliciousPeafowlCeilingCat-zt_TpasOWnsNDiEQ" target="_blank" rel="noopener" class="clip-card tilt">
+      <div class="clip-thumb">
+        <img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/80003230-30b7-473a-8b80-0df3ee3780f1/landscape/thumb/thumb-0000000000-1920x1080.jpg" alt="" loading="lazy" />
+        <span class="live-tag">OVERWATCH</span>
+        <div class="play">▶</div>
+        <div class="duration">0:20</div>
+      </div>
+      <div class="clip-info">
+        <h4>WTF</h4>
+        <div class="clip-meta"><span class="views">▷ 156</span><span>// TOP 2</span></div>
+      </div>
+    </a>
+
+    <a href="https://www.twitch.tv/kolixxtv/clip/ProtectiveSeductiveCoyoteOSsloth-JiYKUdlmy74Pn5Kk" target="_blank" rel="noopener" class="clip-card tilt">
+      <div class="clip-thumb">
+        <img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/8c8322d2-bc2f-41e1-9ca2-601a72991e1c/landscape/thumb/thumb-0000000000-1280x720.jpg" alt="" loading="lazy" />
+        <span class="live-tag">APEX</span>
+        <div class="play">▶</div>
+        <div class="duration">0:07</div>
+      </div>
+      <div class="clip-info">
+        <h4>MHHH</h4>
+        <div class="clip-meta"><span class="views">▷ 144</span><span>// TOP 3</span></div>
+      </div>
+    </a>
+
+    <a href="https://www.twitch.tv/kolixxtv/clip/CredulousNaiveCaribouDerp" target="_blank" rel="noopener" class="clip-card tilt">
+      <div class="clip-thumb">
+        <img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/46507099-1c10-404f-8618-3377e3e359a3/landscape/thumb/thumb-0000000000-1920x1080.jpg" alt="" loading="lazy" />
+        <span class="live-tag">VALORANT</span>
+        <div class="play">▶</div>
+        <div class="duration">0:08</div>
+      </div>
+      <div class="clip-info">
+        <h4>CUCHILLO EN MANO!</h4>
+        <div class="clip-meta"><span class="views">▷ 130</span><span>// TOP 4</span></div>
+      </div>
+    </a>
+
+    <a href="https://www.twitch.tv/kolixxtv/clip/ObedientAmazingMoosePunchTrees-KP0W-iZ0vt2jh6eB" target="_blank" rel="noopener" class="clip-card tilt">
+      <div class="clip-thumb">
+        <img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/0b0733c0-2e7a-44ad-a72a-dc4eb43c727f/landscape/thumb/thumb-0000000000-1280x720.jpg" alt="" loading="lazy" />
+        <span class="live-tag">JUST CHATTING</span>
+        <div class="play">▶</div>
+        <div class="duration">0:14</div>
+      </div>
+      <div class="clip-info">
+        <h4>ARA ARAAAAAAAAAAA</h4>
+        <div class="clip-meta"><span class="views">▷ 120</span><span>// TOP 5</span></div>
+      </div>
+    </a>
+
+    <a href="https://www.twitch.tv/kolixxtv/clip/BusyCorrectPonyRiPepperonis-OaXiheT0Re2OrlM9" target="_blank" rel="noopener" class="clip-card tilt">
+      <div class="clip-thumb">
+        <img src="https://static-cdn.jtvnw.net/twitch-video-assets/twitch-vap-video-assets-prod-us-west-2/e6229693-2feb-4090-b8e5-9e1d9f8d7549/landscape/thumb/thumb-0000000000-1920x1080.jpg" alt="" loading="lazy" />
+        <span class="live-tag">APEX</span>
+        <div class="play">▶</div>
+        <div class="duration">0:16</div>
+      </div>
+      <div class="clip-info">
+        <h4>MEWING</h4>
+        <div class="clip-meta"><span class="views">▷ 120</span><span>// TOP 6</span></div>
+      </div>
+    </a>
+  </div>
+
+  <div class="clips-cta reveal">
+    <a href="https://www.twitch.tv/kolixxtv/clips" target="_blank" rel="noopener" class="btn btn-ghost">▶ Ver todos los clips</a>
+  </div>
+</section>
+
+<!-- COMMS (SOCIALS) -->
+<section id="comms">
+  <div class="section-head reveal">
+    <span class="section-num">04</span>
+    <span class="section-tag">Squad Comms</span>
+  </div>
+  <h2 class="section-title reveal">CANALES <em>// COMMS</em></h2>
+
+  <div class="socials-grid reveal-stagger">
+    <a href="https://www.twitch.tv/kolixxtv" target="_blank" rel="noopener" class="social-card tilt">
+      <div class="social-pic">
+        <img src="https://static-cdn.jtvnw.net/jtv_user_pictures/d1534da5-d16b-493b-b1db-494c7901916c-profile_image-300x300.png" alt="" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+        <div class="fb" style="display:none">TW</div>
+      </div>
+      <div class="social-info">
+        <div class="social-net">// Twitch</div>
+        <div class="social-handle">@kolixxtv</div>
+      </div>
+      <div class="social-arrow">→</div>
+    </a>
+
+    <a href="https://www.youtube.com/@K-X-T-V" target="_blank" rel="noopener" class="social-card tilt">
+      <div class="social-pic">
+        <img src="https://yt3.googleusercontent.com/OGemVKz2wcl8Zd2TYPJfhMUu8XtqAAAGBQaVOvT3yE2f3BuYYfz2WG4NnSUamZpD7jQtaBSAqA=s400-c-k-c0x00ffffff-no-rj" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+        <div class="fb" style="display:none">YT</div>
+      </div>
+      <div class="social-info">
+        <div class="social-net">// YouTube</div>
+        <div class="social-handle">@K-X-T-V</div>
+      </div>
+      <div class="social-arrow">→</div>
+    </a>
+
+    <a href="https://www.tiktok.com/@kxtvofficial?lang=es" target="_blank" rel="noopener" class="social-card tilt">
+      <div class="social-pic">
+        <img src="https://unavatar.io/tiktok/kxtvofficial" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+        <div class="fb" style="display:none">TT</div>
+      </div>
+      <div class="social-info">
+        <div class="social-net">// TikTok</div>
+        <div class="social-handle">@kxtvofficial</div>
+      </div>
+      <div class="social-arrow">→</div>
+    </a>
+
+    <a href="https://www.instagram.com/kxtvofficial/" target="_blank" rel="noopener" class="social-card tilt">
+      <div class="social-pic">
+        <img src="https://unavatar.io/instagram/kxtvofficial" alt="" referrerpolicy="no-referrer" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'" />
+        <div class="fb" style="display:none">IG</div>
+      </div>
+      <div class="social-info">
+        <div class="social-net">// Instagram</div>
+        <div class="social-handle">@kxtvofficial</div>
+      </div>
+      <div class="social-arrow">→</div>
+    </a>
+  </div>
+</section>
+
+<footer>
+  <span class="ok">// END TRANSMISSION //</span> &nbsp;·&nbsp; KOLIXX TV © <span id="year"></span> &nbsp;·&nbsp; STIM ENGAGED
+</footer>
+
+<script>
+  // YEAR
+  document.getElementById('year').textContent = new Date().getFullYear();
+
+  // MOBILE NAV
+  const menuBtn = document.getElementById('menuBtn');
+  const navLinks = document.getElementById('navLinks');
+  menuBtn.addEventListener('click', () => navLinks.classList.toggle('open'));
+  document.querySelectorAll('.nav-links a').forEach(a => a.addEventListener('click', () => navLinks.classList.remove('open')));
+
+  // CUSTOM CURSOR + SPOTLIGHT
+  const cursor = document.getElementById('cursor');
+  const spotlight = document.getElementById('spotlight');
+  let cx = window.innerWidth/2, cy = window.innerHeight/2;
+  let tx = cx, ty = cy;
+
+  if (!matchMedia('(max-width:760px)').matches) {
+    document.addEventListener('mousemove', (e) => {
+      tx = e.clientX; ty = e.clientY;
+      spotlight.style.setProperty('--mx', tx + 'px');
+      spotlight.style.setProperty('--my', ty + 'px');
+    });
+    document.addEventListener('mousedown', () => cursor.classList.add('click'));
+    document.addEventListener('mouseup', () => setTimeout(() => cursor.classList.remove('click'), 250));
+
+    // Hot state for interactive
+    document.querySelectorAll('a, button, .clip-card, .game-card, .social-card, .btn').forEach(el => {
+      el.addEventListener('mouseenter', () => cursor.classList.add('hot'));
+      el.addEventListener('mouseleave', () => cursor.classList.remove('hot'));
+    });
+
+    function animateCursor(){
+      // Slight smoothing for game-like feel
+      cx += (tx - cx) * 0.35;
+      cy += (ty - cy) * 0.35;
+      cursor.style.setProperty('--cx', cx + 'px');
+      cursor.style.setProperty('--cy', cy + 'px');
+      requestAnimationFrame(animateCursor);
+    }
+    animateCursor();
+  }
+
+  // 3D TILT on cards & portrait
+  function attachTilt(el, max=10){
+    let raf;
+    el.addEventListener('mousemove', (e) => {
+      const r = el.getBoundingClientRect();
+      const px = (e.clientX - r.left) / r.width - 0.5;
+      const py = (e.clientY - r.top) / r.height - 0.5;
+      cancelAnimationFrame(raf);
+      raf = requestAnimationFrame(() => {
+        el.style.transform = `perspective(900px) rotateX(${(-py*max).toFixed(2)}deg) rotateY(${(px*max).toFixed(2)}deg) translateZ(0)`;
+      });
+    });
+    el.addEventListener('mouseleave', () => {
+      el.style.transform = 'perspective(900px) rotateX(0) rotateY(0)';
+    });
+  }
+  document.querySelectorAll('.tilt').forEach(el => attachTilt(el, 10));
+  const portrait = document.getElementById('portrait');
+  if (portrait) attachTilt(portrait, 14);
+
+  // HERO PARALLAX TAGS (react to mouse)
+  const tags = document.querySelectorAll('.portrait-tag');
+  document.addEventListener('mousemove', (e) => {
+    const cx2 = (e.clientX / window.innerWidth - 0.5);
+    const cy2 = (e.clientY / window.innerHeight - 0.5);
+    tags.forEach((t, i) => {
+      const f = 14 + i * 6;
+      t.style.transform = `translate(${cx2*f}px, ${cy2*f}px)`;
+    });
+  });
+
+  // SCROLL REVEAL
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => {
+      if (e.isIntersecting) {
+        e.target.classList.add('is-on');
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.14, rootMargin: '0px 0px -60px 0px' });
+  document.querySelectorAll('.reveal, .reveal-l, .reveal-r, .reveal-stagger').forEach(el => io.observe(el));
+
+  // GLITCH on hover (re-trigger)
+  document.querySelectorAll('.glitch').forEach(g => {
+    g.addEventListener('mouseenter', () => {
+      g.classList.remove('run');
+      void g.offsetWidth;
+      g.classList.add('run');
+    });
+  });
+</script>
+</body>
+</html>
